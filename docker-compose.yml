@@ -1,0 +1,13 @@
+services:
+  frontend:
+    image: ghcr.io/frandaken/markwa-frontend:latest
+    container_name: markwa-frontend
+    ports:
+      - "8030:80"
+    restart: unless-stopped
+    networks:
+      - markwa-network
+
+networks:
+  markwa-network:
+    driver: bridge
