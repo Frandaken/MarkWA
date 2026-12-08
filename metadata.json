@@ -1,0 +1,6 @@
+{
+  "name": "MarkWA",
+  "description": "Convert Markdown to WhatsApp formatting and back, privately in your browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
