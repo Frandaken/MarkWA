@@ -33,6 +33,23 @@ export const STRINGS = {
       'Clipboard access is unavailable. The output is selected — press Ctrl+C or Cmd+C to copy.',
     loadSample: 'Try an example',
   },
+  importFile: {
+    button: 'Import file',
+    buttonTitle: 'Import a .md, .markdown, or .txt file',
+    promptTitle: 'Is this text WhatsApp or Markdown?',
+    promptBody:
+      'Choose how this .txt file is formatted so MarkWA converts it in the right direction.',
+    choiceWa: 'WhatsApp',
+    choiceWaHint: 'Convert to Markdown',
+    choiceMd: 'Markdown',
+    choiceMdHint: 'Convert to WhatsApp',
+    cancel: 'Cancel',
+    dismissError: 'Dismiss',
+    unsupportedError:
+      'Unsupported file type. Please choose a Markdown (.md, .markdown) or text (.txt) file.',
+    tooLargeError: 'This file is larger than 5 MB. Please import a smaller text file.',
+    readError: 'Could not read that file. Please check permissions and try again.',
+  },
   options: {
     toggle: 'Options',
     heading: 'Formatting options',

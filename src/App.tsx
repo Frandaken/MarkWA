@@ -3,9 +3,19 @@ import {
   FileText,
   RotateCcw,
   SlidersHorizontal,
+  Upload,
+  X,
 } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  type ChangeEvent,
+  type DragEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { EditorPanes } from './components/EditorPanes';
+import { ImportFormatModal } from './components/ImportFormatModal';
 import { OptionsPanel } from './components/OptionsPanel';
 import { SyntaxReference } from './components/SyntaxReference';
 import { WaPreview } from './components/WaPreview';
@@ -17,6 +27,7 @@ import {
 } from './core/options';
 import { useConversion } from './hooks/useConversion';
 import { copyText } from './lib/clipboard';
+import { classifyImportFile, MAX_IMPORT_BYTES } from './lib/fileImport';
 import {
   clearSavedState,
   loadState,
@@ -57,8 +68,15 @@ export default function App() {
   const [optionsOpen, setOptionsOpen] = useState<boolean>(false);
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'fallback'>('idle');
   const [themePref, setThemePref] = useState<ThemePreference>(loadThemePreference);
+  const [pendingTxtImport, setPendingTxtImport] = useState<{
+    fileName: string;
+    content: string;
+  } | null>(null);
+  const [importError, setImportError] = useState<string | null>(null);
+  const [isDraggingFile, setIsDraggingFile] = useState<boolean>(false);
 
   const outputRef = useRef<HTMLTextAreaElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const copyTimerRef = useRef<number | null>(null);
 
   const { result, previewDoc } = useConversion({ input, direction, options });
@@ -160,6 +178,86 @@ export default function App() {
     saveThemePreference(next);
   }, []);
 
+  const processImportedFile = useCallback(async (file: File) => {
+    const kind = classifyImportFile(file.name);
+    if (kind === 'unsupported') {
+      setImportError(STRINGS.importFile.unsupportedError);
+      return;
+    }
+
+    if (file.size > MAX_IMPORT_BYTES) {
+      setImportError(STRINGS.importFile.tooLargeError);
+      return;
+    }
+
+    try {
+      const content = await file.text();
+      setImportError(null);
+
+      if (kind === 'markdown') {
+        setDirection('md-to-wa');
+        setInput(content);
+        setCopyStatus('idle');
+      } else {
+        setPendingTxtImport({ fileName: file.name, content });
+      }
+    } catch {
+      setImportError(STRINGS.importFile.readError);
+    }
+  }, []);
+
+  const handleFileInputChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (file) {
+        void processImportedFile(file);
+      }
+    },
+    [processImportedFile]
+  );
+
+  const handleDragOver = useCallback((event: DragEvent<HTMLElement>) => {
+    if (event.dataTransfer.types.includes('Files')) {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'copy';
+      setIsDraggingFile(true);
+    }
+  }, []);
+
+  const handleDragLeave = useCallback((event: DragEvent<HTMLElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setIsDraggingFile(false);
+    }
+  }, []);
+
+  const handleDrop = useCallback(
+    (event: DragEvent<HTMLElement>) => {
+      event.preventDefault();
+      setIsDraggingFile(false);
+      const file = event.dataTransfer.files?.[0];
+      if (file) {
+        void processImportedFile(file);
+      }
+    },
+    [processImportedFile]
+  );
+
+  const handleTxtFormatSelect = useCallback(
+    (selectedDirection: Direction) => {
+      if (!pendingTxtImport) return;
+      setDirection(selectedDirection);
+      setInput(pendingTxtImport.content);
+      setCopyStatus('idle');
+      setPendingTxtImport(null);
+    },
+    [pendingTxtImport]
+  );
+
+  const handleTxtFormatCancel = useCallback(() => {
+    setPendingTxtImport(null);
+  }, []);
+
   return (
     <div className="flex min-h-screen flex-col bg-[#F6F8F7] text-[#111B21] dark:bg-[#111B21] dark:text-[#E9EDEF]">
       {/* Quiet, single-row masthead — no duplicate primary CTA */}
@@ -210,8 +308,23 @@ export default function App() {
         {/* Unified Translation Workbench Sheet */}
         <section
           aria-label="Text converter"
-          className="overflow-hidden rounded-2xl border border-[#D8E0DC] bg-white dark:border-[#222E35] dark:bg-[#182229]"
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+          className={`overflow-hidden rounded-2xl border bg-white transition-colors dark:bg-[#182229] ${
+            isDraggingFile
+              ? 'border-dashed border-[#008069] ring-2 ring-[#008069]/20 dark:border-[#00A884] dark:ring-[#00A884]/25'
+              : 'border-[#D8E0DC] dark:border-[#222E35]'
+          }`}
         >
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".md,.markdown,.txt,text/markdown,text/plain"
+            onChange={handleFileInputChange}
+            className="sr-only"
+            aria-label={STRINGS.importFile.button}
+          />
           {/* Integrated Control Bar */}
           <div className="flex flex-col gap-3 border-b border-[#E1E7E4] bg-[#F9FBFA] px-4 py-3 sm:px-5 lg:flex-row lg:items-center lg:justify-between dark:border-[#222E35] dark:bg-[#141D24]">
             <div className="flex flex-wrap items-center gap-2.5">
@@ -266,6 +379,16 @@ export default function App() {
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
+                onClick={() => fileInputRef.current?.click()}
+                title={STRINGS.importFile.buttonTitle}
+                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#D8E0DC] bg-white px-3.5 py-2 text-xs font-medium text-[#111B21] transition-colors hover:border-[#B6C5BE] hover:bg-[#F6F8F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008069] dark:border-[#2A3942] dark:bg-[#182229] dark:text-[#E9EDEF] dark:hover:border-[#3D505C] dark:hover:bg-[#202C33] dark:focus-visible:outline-[#00A884]"
+              >
+                <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{STRINGS.importFile.button}</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={handleLoadSample}
                 className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#D8E0DC] bg-white px-3.5 py-2 text-xs font-medium text-[#111B21] transition-colors hover:border-[#B6C5BE] hover:bg-[#F6F8F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008069] dark:border-[#2A3942] dark:bg-[#182229] dark:text-[#E9EDEF] dark:hover:border-[#3D505C] dark:hover:bg-[#202C33] dark:focus-visible:outline-[#00A884]"
               >
@@ -289,6 +412,24 @@ export default function App() {
               </button>
             </div>
           </div>
+
+          {/* Inline File Import Error Banner */}
+          {importError && (
+            <div
+              role="alert"
+              className="flex items-center justify-between gap-3 border-b border-[#E1E7E4] bg-[#FEF2F2] px-5 py-2.5 text-xs text-[#991B1B] dark:border-[#222E35] dark:bg-[#2B1416] dark:text-[#FCA5A5]"
+            >
+              <span>{importError}</span>
+              <button
+                type="button"
+                onClick={() => setImportError(null)}
+                aria-label={STRINGS.importFile.dismissError}
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#991B1B] transition-colors hover:bg-[#FEE2E2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008069] dark:text-[#FCA5A5] dark:hover:bg-[#3F1D20]"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
 
           {/* Collapsible Options Tray */}
           {optionsOpen && (
@@ -376,6 +517,16 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Prompt when importing a .txt file */}
+      {pendingTxtImport && (
+        <ImportFormatModal
+          fileName={pendingTxtImport.fileName}
+          content={pendingTxtImport.content}
+          onSelect={handleTxtFormatSelect}
+          onCancel={handleTxtFormatCancel}
+        />
+      )}
     </div>
   );
 }
