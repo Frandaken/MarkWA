@@ -1,0 +1,340 @@
+﻿2026-12-09T14:11:42.1547304Z ##[group]Run docker/build-push-action@v7
+2026-12-09T14:11:42.1547516Z with:
+2026-12-09T14:11:42.1547632Z   context: .
+2026-12-09T14:11:42.1547745Z   file: Dockerfile
+2026-12-09T14:11:42.1547881Z   push: true
+2026-12-09T14:11:42.1548022Z   tags: ghcr.io/frandaken/markwa-frontend:latest
+2026-12-09T14:11:42.1548200Z   load: false
+2026-12-09T14:11:42.1548315Z   no-cache: false
+2026-12-09T14:11:42.1548436Z   pull: false
+2026-12-09T14:11:42.1549771Z   github-token: ***
+2026-12-09T14:11:42.1549889Z env:
+2026-12-09T14:11:42.1550010Z   DOCKER_BUILD_RECORD_UPLOAD: false
+2026-12-09T14:11:42.1550164Z ##[endgroup]
+2026-12-09T14:11:42.3108947Z ##[group]GitHub Actions runtime token ACs
+2026-12-09T14:11:42.3113835Z refs/heads/main: read/write
+2026-12-09T14:11:42.3114530Z ##[endgroup]
+2026-12-09T14:11:42.3115064Z ##[group]Docker info
+2026-12-09T14:11:42.3170625Z [command]/usr/bin/docker version
+2026-12-09T14:11:42.3385511Z Client: Docker Engine - Community
+2026-12-09T14:11:42.3473129Z  Version:           29.4.2
+2026-12-09T14:11:42.3473517Z  API version:       1.54
+2026-12-09T14:11:42.3473731Z  Go version:        go1.26.2
+2026-12-09T14:11:42.3473947Z  Git commit:        055a478
+2026-12-09T14:11:42.3474184Z  Built:             Fri May  1 10:24:04 2026
+2026-12-09T14:11:42.3474430Z  OS/Arch:           linux/amd64
+2026-12-09T14:11:42.3474770Z  Context:           default
+2026-12-09T14:11:42.3474902Z 
+2026-12-09T14:11:42.3475000Z Server: Docker Engine - Community
+2026-12-09T14:11:42.3475215Z  Engine:
+2026-12-09T14:11:42.3475424Z   Version:          29.4.2
+2026-12-09T14:11:42.3475658Z   API version:      1.54 (minimum version 1.40)
+2026-12-09T14:11:42.3475911Z   Go version:       go1.26.2
+2026-12-09T14:11:42.3476124Z   Git commit:       d329809
+2026-12-09T14:11:42.3476335Z   Built:            Fri May  1 10:24:04 2026
+2026-12-09T14:11:42.3476570Z   OS/Arch:          linux/amd64
+2026-12-09T14:11:42.3476781Z   Experimental:     false
+2026-12-09T14:11:42.3476984Z  containerd:
+2026-12-09T14:11:42.3489722Z   Version:          v2.4.2
+2026-12-09T14:11:42.3490293Z   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-12-09T14:11:42.3490753Z  runc:
+2026-12-09T14:11:42.3491005Z   Version:          1.5.3
+2026-12-09T14:11:42.3491626Z   GitCommit:        v1.5.3-0-g46365c62
+2026-12-09T14:11:42.3491962Z  docker-init:
+2026-12-09T14:11:42.3492260Z   Version:          0.19.0
+2026-12-09T14:11:42.3492600Z   GitCommit:        de40ad0
+2026-12-09T14:11:42.3517952Z [command]/usr/bin/docker info
+2026-12-09T14:11:44.5125126Z Client: Docker Engine - Community
+2026-12-09T14:11:44.5125535Z  Version:    29.4.2
+2026-12-09T14:11:44.5125735Z  Context:    default
+2026-12-09T14:11:44.5125931Z  Debug Mode: false
+2026-12-09T14:11:44.5126075Z  Plugins:
+2026-12-09T14:11:44.5126205Z   buildx: Docker Buildx (Docker Inc.)
+2026-12-09T14:11:44.5126364Z     Version:  v0.39.1
+2026-12-09T14:11:44.5126548Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+2026-12-09T14:11:44.5126749Z   compose: Docker Compose (Docker Inc.)
+2026-12-09T14:11:44.5126991Z     Version:  v5.1.3
+2026-12-09T14:11:44.5127189Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+2026-12-09T14:11:44.5127322Z 
+2026-12-09T14:11:44.5127378Z Server:
+2026-12-09T14:11:44.5127530Z  Containers: 0
+2026-12-09T14:11:44.5127710Z   Running: 0
+2026-12-09T14:11:44.5127828Z   Paused: 0
+2026-12-09T14:11:44.5127937Z   Stopped: 0
+2026-12-09T14:11:44.5128042Z  Images: 6
+2026-12-09T14:11:44.5128154Z  Server Version: 29.4.2
+2026-12-09T14:11:44.5128337Z  Storage Driver: overlayfs
+2026-12-09T14:11:44.5128578Z   driver-type: io.containerd.snapshotter.v1
+2026-12-09T14:11:44.5142432Z  Logging Driver: json-file
+2026-12-09T14:11:44.5145264Z  Cgroup Driver: systemd
+2026-12-09T14:11:44.5145466Z  Cgroup Version: 2
+2026-12-09T14:11:44.5145640Z  Plugins:
+2026-12-09T14:11:44.5145808Z   Volume: local
+2026-12-09T14:11:44.5146021Z   Network: bridge host ipvlan macvlan null overlay
+2026-12-09T14:11:44.5146363Z   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+2026-12-09T14:11:44.5146707Z  CDI spec directories:
+2026-12-09T14:11:44.5147360Z   /etc/cdi
+2026-12-09T14:11:44.5147517Z   /var/run/cdi
+2026-12-09T14:11:44.5147694Z  Swarm: inactive
+2026-12-09T14:11:44.5147890Z  Runtimes: runc io.containerd.runc.v2
+2026-12-09T14:11:44.5148130Z  Default Runtime: runc
+2026-12-09T14:11:44.5148324Z  Init Binary: docker-init
+2026-12-09T14:11:44.5148577Z  containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-12-09T14:11:44.5148872Z  runc version: v1.5.3-0-g46365c62
+2026-12-09T14:11:44.5149130Z  init version: de40ad0
+2026-12-09T14:11:44.5149326Z  Security Options:
+2026-12-09T14:11:44.5149503Z   apparmor
+2026-12-09T14:11:44.5149666Z   seccomp
+2026-12-09T14:11:44.5149832Z    Profile: builtin
+2026-12-09T14:11:44.5150019Z   cgroupns
+2026-12-09T14:11:44.5150193Z  Kernel Version: 7.0.0-1024-azure
+2026-12-09T14:11:44.5150537Z  Operating System: Ubuntu 26.04.1 LTS
+2026-12-09T14:11:44.5150756Z  OSType: linux
+2026-12-09T14:11:44.5150950Z  Architecture: x86_64
+2026-12-09T14:11:44.5151158Z  CPUs: 4
+2026-12-09T14:11:44.5151328Z  Total Memory: 15.61GiB
+2026-12-09T14:11:44.5151537Z  Name: runnervmr193z
+2026-12-09T14:11:44.5151746Z  ID: cf4091eb-e6cf-4232-886b-04e4e38510f0
+2026-12-09T14:11:44.5151999Z  Docker Root Dir: /var/lib/docker
+2026-12-09T14:11:44.5152219Z  Debug Mode: false
+2026-12-09T14:11:44.5152436Z  Username: githubactions
+2026-12-09T14:11:44.5152660Z  Experimental: false
+2026-12-09T14:11:44.5152888Z  Insecure Registries:
+2026-12-09T14:11:44.5157106Z   ::1/128
+2026-12-09T14:11:44.5157301Z   127.0.0.0/8
+2026-12-09T14:11:44.5157501Z  Live Restore Enabled: false
+2026-12-09T14:11:44.5157731Z  Firewall Backend: iptables
+2026-12-09T14:11:44.5157886Z 
+2026-12-09T14:11:44.5158893Z ##[endgroup]
+2026-12-09T14:11:44.5159347Z ##[group]Proxy configuration
+2026-12-09T14:11:44.5159599Z No proxy configuration found
+2026-12-09T14:11:44.5159965Z ##[endgroup]
+2026-12-09T14:11:44.6060840Z ##[group]Buildx version
+2026-12-09T14:11:44.6075368Z [command]/usr/bin/docker buildx version
+2026-12-09T14:11:44.6759126Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+2026-12-09T14:11:44.6796199Z ##[endgroup]
+2026-12-09T14:11:44.6796622Z ##[group]Builder info
+2026-12-09T14:11:44.8408120Z {
+2026-12-09T14:11:44.8408725Z   "nodes": [
+2026-12-09T14:11:44.8408892Z     {
+2026-12-09T14:11:44.8409007Z       "name": "default",
+2026-12-09T14:11:44.8409163Z       "endpoint": "default",
+2026-12-09T14:11:44.8409325Z       "status": "running",
+2026-12-09T14:11:44.8409459Z       "buildkit": "v0.29.0",
+2026-12-09T14:11:44.8409658Z       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/amd64/v4",
+2026-12-09T14:11:44.8409872Z       "features": {
+2026-12-09T14:11:44.8410053Z         "Automatically load images to the Docker Engine image store": true,
+2026-12-09T14:11:44.8410265Z         "Cache export": true,
+2026-12-09T14:11:44.8410409Z         "Direct push": true,
+2026-12-09T14:11:44.8410548Z         "Docker exporter": true,
+2026-12-09T14:11:44.8410695Z         "Multi-platform build": true,
+2026-12-09T14:11:44.8410843Z         "OCI exporter": true,
+2026-12-09T14:11:44.8411007Z         "Prefer image digest": true
+2026-12-09T14:11:44.8411145Z       },
+2026-12-09T14:11:44.8411250Z       "labels": {
+2026-12-09T14:11:44.8411449Z         "org.mobyproject.buildkit.worker.apparmor.profile": "docker-default",
+2026-12-09T14:11:44.8411740Z         "org.mobyproject.buildkit.worker.containerd.namespace": "moby",
+2026-12-09T14:11:44.8412183Z         "org.mobyproject.buildkit.worker.containerd.uuid": "1df18d9e-869c-4152-98f8-2300596b588e",
+2026-12-09T14:11:44.8412479Z         "org.mobyproject.buildkit.worker.executor": "containerd",
+2026-12-09T14:11:44.8412752Z         "org.mobyproject.buildkit.worker.hostname": "runnervmr193z",
+2026-12-09T14:11:44.8413096Z         "org.mobyproject.buildkit.worker.moby.host-gateway-ip": "172.17.0.1",
+2026-12-09T14:11:44.8413357Z         "org.mobyproject.buildkit.worker.network": "host",
+2026-12-09T14:11:44.8413676Z         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+2026-12-09T14:11:44.8413920Z         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+2026-12-09T14:11:44.8414277Z       },
+2026-12-09T14:11:44.8414383Z       "gcPolicy": [
+2026-12-09T14:11:44.8414525Z         {
+2026-12-09T14:11:44.8414794Z           "all": false,
+2026-12-09T14:11:44.8414919Z           "filter": [
+2026-12-09T14:11:44.8415046Z             "type==source.local",
+2026-12-09T14:11:44.8415196Z             "type==exec.cachemount",
+2026-12-09T14:11:44.8415348Z             "type==source.git.checkout"
+2026-12-09T14:11:44.8415497Z           ],
+2026-12-09T14:11:44.8415686Z           "keepDuration": "48h0m0s",
+2026-12-09T14:11:44.8415845Z           "maxUsedSpace": "1.93GiB"
+2026-12-09T14:11:44.8415980Z         },
+2026-12-09T14:11:44.8416081Z         {
+2026-12-09T14:11:44.8416235Z           "all": false,
+2026-12-09T14:11:44.8416397Z           "keepDuration": "1440h0m0s",
+2026-12-09T14:11:44.8416545Z           "reservedSpace": "13.97GiB",
+2026-12-09T14:11:44.8416690Z           "maxUsedSpace": "108GiB",
+2026-12-09T14:11:44.8416912Z           "minFreeSpace": "27.01GiB"
+2026-12-09T14:11:44.8417052Z         },
+2026-12-09T14:11:44.8417228Z         {
+2026-12-09T14:11:44.8417386Z           "all": false,
+2026-12-09T14:11:44.8417580Z           "reservedSpace": "13.97GiB",
+2026-12-09T14:11:44.8417726Z           "maxUsedSpace": "108GiB",
+2026-12-09T14:11:44.8417867Z           "minFreeSpace": "27.01GiB"
+2026-12-09T14:11:44.8417997Z         },
+2026-12-09T14:11:44.8418099Z         {
+2026-12-09T14:11:44.8418204Z           "all": true,
+2026-12-09T14:11:44.8418398Z           "reservedSpace": "13.97GiB",
+2026-12-09T14:11:44.8418544Z           "maxUsedSpace": "108GiB",
+2026-12-09T14:11:44.8418683Z           "minFreeSpace": "27.01GiB"
+2026-12-09T14:11:44.8418890Z         }
+2026-12-09T14:11:44.8419004Z       ]
+2026-12-09T14:11:44.8419146Z     }
+2026-12-09T14:11:44.8419281Z   ],
+2026-12-09T14:11:44.8419386Z   "name": "default",
+2026-12-09T14:11:44.8419538Z   "driver": "docker"
+2026-12-09T14:11:44.8419701Z }
+2026-12-09T14:11:44.8420147Z ##[endgroup]
+2026-12-09T14:11:44.9627550Z [command]/usr/bin/docker buildx build --file Dockerfile --iidfile /home/runner/work/_temp/docker-actions-toolkit-IcMG0X/build-iidfile-6d661b4ae8.txt --tag ghcr.io/frandaken/markwa-frontend:latest --metadata-file /home/runner/work/_temp/docker-actions-toolkit-IcMG0X/build-metadata-f523b18ed7.json --push .
+2026-12-09T14:11:45.2859588Z #0 building with "default" instance using docker driver
+2026-12-09T14:11:45.2860446Z 
+2026-12-09T14:11:45.2860620Z #1 [internal] load build definition from Dockerfile
+2026-12-09T14:11:45.2861025Z #1 transferring dockerfile: 332B 0.0s done
+2026-12-09T14:11:45.2861264Z #1 DONE 0.0s
+2026-12-09T14:11:45.2861360Z 
+2026-12-09T14:11:45.2861495Z #2 [auth] library/nginx:pull token for registry-1.docker.io
+2026-12-09T14:11:45.4364047Z #2 DONE 0.0s
+2026-12-09T14:11:45.4364234Z 
+2026-12-09T14:11:45.4364375Z #3 [auth] library/node:pull token for registry-1.docker.io
+2026-12-09T14:11:45.4364773Z #3 DONE 0.0s
+2026-12-09T14:11:45.4364862Z 
+2026-12-09T14:11:45.4364961Z #4 [internal] load metadata for docker.io/library/nginx:alpine
+2026-12-09T14:11:45.8599408Z #4 ...
+2026-12-09T14:11:45.8599610Z 
+2026-12-09T14:11:45.8599748Z #5 [internal] load metadata for docker.io/library/node:24-alpine
+2026-12-09T14:11:45.8599994Z #5 DONE 0.7s
+2026-12-09T14:11:45.9856913Z 
+2026-12-09T14:11:45.9857629Z #4 [internal] load metadata for docker.io/library/nginx:alpine
+2026-12-09T14:11:45.9857995Z #4 DONE 0.7s
+2026-12-09T14:11:45.9858891Z 
+2026-12-09T14:11:45.9858981Z #6 [internal] load .dockerignore
+2026-12-09T14:11:45.9859242Z #6 transferring context: 126B done
+2026-12-09T14:11:45.9859479Z #6 DONE 0.0s
+2026-12-09T14:11:45.9859578Z 
+2026-12-09T14:11:45.9859674Z #7 [internal] load build context
+2026-12-09T14:11:45.9859912Z #7 transferring context: 274.34kB done
+2026-12-09T14:11:45.9860163Z #7 DONE 0.0s
+2026-12-09T14:11:45.9860264Z 
+2026-12-09T14:11:45.9860629Z #8 [build 1/6] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+2026-12-09T14:11:45.9861486Z #8 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+2026-12-09T14:11:45.9861928Z #8 sha256:62fb3b81b0366e5fe1b9fe6c1e9878e9a7005c7a59477dc5218af5dee06dc765 443B / 443B 0.1s done
+2026-12-09T14:11:46.0858980Z #8 sha256:75e756a4d28f62d26d60e0ca1725166220ada759232c45a433881ff0fd6cc1d9 1.26MB / 1.26MB 0.1s done
+2026-12-09T14:11:46.0859443Z #8 sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c 0B / 57.63MB 0.2s
+2026-12-09T14:11:46.0859794Z #8 sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 0B / 3.87MB 0.2s
+2026-12-09T14:11:46.3302390Z #8 sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c 14.68MB / 57.63MB 0.3s
+2026-12-09T14:11:46.3306459Z #8 sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 3.87MB / 3.87MB 0.3s done
+2026-12-09T14:11:46.3307463Z #8 extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b
+2026-12-09T14:11:46.4854699Z #8 sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c 50.33MB / 57.63MB 0.5s
+2026-12-09T14:11:46.4855453Z #8 extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 0.2s done
+2026-12-09T14:11:46.6357255Z #8 sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c 57.63MB / 57.63MB 0.6s
+2026-12-09T14:11:46.7757777Z #8 ...
+2026-12-09T14:11:46.7758027Z 
+2026-12-09T14:11:46.7758391Z #9 [stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+2026-12-09T14:11:46.7759093Z #9 resolve docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae 0.0s done
+2026-12-09T14:11:46.7759702Z #9 sha256:e5f8fe67c1e12b44e2c94d2a3d28ab9dc50d18231a774cb5809f9a00f1f13c7e 20.54MB / 20.54MB 0.3s done
+2026-12-09T14:11:46.7760177Z #9 sha256:3623869d224d7166e17864edf35efe7a597df1f3a04e68d17c745b903c00bcda 1.40kB / 1.40kB 0.1s done
+2026-12-09T14:11:46.7760528Z #9 sha256:85b05bfd25bc068837a4ecb73f940ce6252369eea7cd8c3660d4d5354db76a86 404B / 404B 0.1s done
+2026-12-09T14:11:46.7760918Z #9 sha256:e9820988621b9d4f3f959b73badb1d607f93da221e42eb4a5d30c5301f70bc60 1.21kB / 1.21kB 0.1s done
+2026-12-09T14:11:46.7761472Z #9 sha256:96001c9779a126dfde151a983697b92e22f24f24d05f8afbadcda643a98c55da 964B / 964B 0.1s done
+2026-12-09T14:11:46.7761811Z #9 sha256:fbbe454312b97bc348f30147303ed234da7a58f6ccda9c7d390e2bbdc8ff85ea 629B / 629B 0.1s done
+2026-12-09T14:11:46.7762163Z #9 sha256:272cbe758287982b2c7b62a27569df2d74716fdea812b4b3573dab2658c8ddbe 4.42MB / 4.42MB 0.4s done
+2026-12-09T14:11:46.7762518Z #9 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.85MB / 3.85MB 0.3s done
+2026-12-09T14:11:46.7762869Z #9 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0.1s done
+2026-12-09T14:11:46.7763113Z #9 DONE 0.9s
+2026-12-09T14:11:46.7763184Z 
+2026-12-09T14:11:46.7763382Z #8 [build 1/6] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+2026-12-09T14:11:46.7763786Z #8 sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c 57.63MB / 57.63MB 0.8s done
+2026-12-09T14:11:46.7764127Z #8 extracting sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c
+2026-12-09T14:11:46.8798557Z #8 ...
+2026-12-09T14:11:46.8801625Z 
+2026-12-09T14:11:46.8802060Z #9 [stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+2026-12-09T14:11:46.8802642Z #9 extracting sha256:272cbe758287982b2c7b62a27569df2d74716fdea812b4b3573dab2658c8ddbe 0.1s done
+2026-12-09T14:11:46.8802991Z #9 extracting sha256:fbbe454312b97bc348f30147303ed234da7a58f6ccda9c7d390e2bbdc8ff85ea done
+2026-12-09T14:11:46.8803323Z #9 extracting sha256:96001c9779a126dfde151a983697b92e22f24f24d05f8afbadcda643a98c55da done
+2026-12-09T14:11:46.8803557Z #9 DONE 1.0s
+2026-12-09T14:11:47.0450976Z 
+2026-12-09T14:11:47.0451893Z #9 [stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+2026-12-09T14:11:47.0452882Z #9 extracting sha256:85b05bfd25bc068837a4ecb73f940ce6252369eea7cd8c3660d4d5354db76a86 done
+2026-12-09T14:11:47.0453455Z #9 extracting sha256:e9820988621b9d4f3f959b73badb1d607f93da221e42eb4a5d30c5301f70bc60 done
+2026-12-09T14:11:47.0454000Z #9 extracting sha256:3623869d224d7166e17864edf35efe7a597df1f3a04e68d17c745b903c00bcda done
+2026-12-09T14:11:47.0454528Z #9 extracting sha256:e5f8fe67c1e12b44e2c94d2a3d28ab9dc50d18231a774cb5809f9a00f1f13c7e
+2026-12-09T14:11:47.1623993Z #9 extracting sha256:e5f8fe67c1e12b44e2c94d2a3d28ab9dc50d18231a774cb5809f9a00f1f13c7e 0.3s done
+2026-12-09T14:11:47.1624993Z #9 DONE 1.3s
+2026-12-09T14:11:47.1625292Z 
+2026-12-09T14:11:47.1625631Z #8 [build 1/6] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+2026-12-09T14:11:47.4655587Z #8 extracting sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c 0.8s done
+2026-12-09T14:11:47.4656014Z #8 DONE 1.6s
+2026-12-09T14:11:47.6395627Z 
+2026-12-09T14:11:47.6396535Z #8 [build 1/6] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+2026-12-09T14:11:47.6397117Z #8 extracting sha256:75e756a4d28f62d26d60e0ca1725166220ada759232c45a433881ff0fd6cc1d9 0.0s done
+2026-12-09T14:11:47.6397459Z #8 extracting sha256:62fb3b81b0366e5fe1b9fe6c1e9878e9a7005c7a59477dc5218af5dee06dc765 done
+2026-12-09T14:11:47.6397709Z #8 DONE 1.6s
+2026-12-09T14:11:47.6397780Z 
+2026-12-09T14:11:47.6397846Z #10 [build 2/6] WORKDIR /app
+2026-12-09T14:11:48.8043086Z #10 DONE 1.3s
+2026-12-09T14:11:48.9665226Z 
+2026-12-09T14:11:48.9665450Z #11 [build 3/6] COPY package*.json ./
+2026-12-09T14:11:48.9665639Z #11 DONE 0.0s
+2026-12-09T14:11:48.9665711Z 
+2026-12-09T14:11:48.9665767Z #12 [build 4/6] RUN npm install
+2026-12-09T14:11:57.4615629Z #12 8.645 npm error code ERESOLVE
+2026-12-09T14:11:57.4615927Z #12 8.645 npm error ERESOLVE could not resolve
+2026-12-09T14:11:57.4616134Z #12 8.645 npm error
+2026-12-09T14:11:57.6151141Z #12 8.646 npm error Found: esbuild@0.25.12
+2026-12-09T14:11:57.6151577Z #12 8.646 npm error node_modules/esbuild
+2026-12-09T14:11:57.6152189Z #12 8.646 npm error   dev esbuild@"^0.25.0" from the root project
+2026-12-09T14:11:57.6152387Z #12 8.646 npm error
+2026-12-09T14:11:57.6152533Z #12 8.646 npm error Could not resolve dependency:
+2026-12-09T14:11:57.6152814Z #12 8.646 npm error peerOptional esbuild@"^0.27.0 || ^0.28.0" from vite@8.4.2
+2026-12-09T14:11:57.6153034Z #12 8.646 npm error node_modules/vite
+2026-12-09T14:11:57.6153312Z #12 8.646 npm error   vite@"^8.3.0" from the root project
+2026-12-09T14:11:57.6153670Z #12 8.646 npm error   peer vite@"^5.2.0 || ^6 || ^7 || ^8" from @tailwindcss/vite@4.3.5
+2026-12-09T14:11:57.6154039Z #12 8.646 npm error   node_modules/@tailwindcss/vite
+2026-12-09T14:11:57.6154358Z #12 8.646 npm error     @tailwindcss/vite@"^4.3.3" from the root project
+2026-12-09T14:11:57.6154812Z #12 8.646 npm error   2 more (@vitejs/plugin-react, vitest)
+2026-12-09T14:11:57.6155094Z #12 8.646 npm error
+2026-12-09T14:11:57.6155328Z #12 8.646 npm error Conflicting peer dependency: esbuild@0.28.2
+2026-12-09T14:11:57.6155654Z #12 8.646 npm error node_modules/tsx/node_modules/esbuild
+2026-12-09T14:11:57.6156002Z #12 8.646 npm error   peerOptional esbuild@"^0.27.0 || ^0.28.0" from vite@8.4.2
+2026-12-09T14:11:57.6156327Z #12 8.646 npm error   node_modules/vite
+2026-12-09T14:11:57.6156530Z #12 8.646 npm error     vite@"^8.3.0" from the root project
+2026-12-09T14:11:57.6156761Z #12 8.646 npm error     peer vite@"^5.2.0 || ^6 || ^7 || ^8" from @tailwindcss/vite@4.3.5
+2026-12-09T14:11:57.6156996Z #12 8.646 npm error     node_modules/@tailwindcss/vite
+2026-12-09T14:11:57.6157206Z #12 8.646 npm error       @tailwindcss/vite@"^4.3.3" from the root project
+2026-12-09T14:11:57.6157431Z #12 8.646 npm error     2 more (@vitejs/plugin-react, vitest)
+2026-12-09T14:11:57.6157604Z #12 8.646 npm error
+2026-12-09T14:11:57.6157992Z #12 8.646 npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+2026-12-09T14:11:57.6158540Z #12 8.646 npm error
+2026-12-09T14:11:57.6158659Z #12 8.646 npm error
+2026-12-09T14:11:57.6158783Z #12 8.646 npm error For a full report see:
+2026-12-09T14:11:57.6159019Z #12 8.646 npm error /root/.npm/_logs/2026-12-09T14_11_49_044Z-eresolve-report.txt
+2026-12-09T14:11:57.6159227Z #12 8.648 npm notice
+2026-12-09T14:11:57.6159397Z #12 8.648 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+2026-12-09T14:11:57.6159669Z #12 8.648 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+2026-12-09T14:11:57.6159984Z #12 8.648 npm notice To update run: npm install -g npm@12.2.3
+2026-12-09T14:11:57.6160159Z #12 8.648 npm notice
+2026-12-09T14:11:57.6160398Z #12 8.648 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-09T14_11_49_044Z-debug-0.log
+2026-12-09T14:11:58.6962268Z #12 ERROR: process "/bin/sh -c npm install" did not complete successfully: exit code: 1
+2026-12-09T14:11:58.7091550Z ------
+2026-12-09T14:11:58.7091832Z  > [build 4/6] RUN npm install:
+2026-12-09T14:11:58.7091990Z 8.646 npm error
+2026-12-09T14:11:58.7092184Z 8.646 npm error
+2026-12-09T14:11:58.7092388Z 8.646 npm error For a full report see:
+2026-12-09T14:11:58.7092720Z 8.646 npm error /root/.npm/_logs/2026-12-09T14_11_49_044Z-eresolve-report.txt
+2026-12-09T14:11:58.7092934Z 8.648 npm notice
+2026-12-09T14:11:58.7093132Z 8.648 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+2026-12-09T14:11:58.7093550Z 8.648 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+2026-12-09T14:11:58.7093794Z 8.648 npm notice To update run: npm install -g npm@12.2.3
+2026-12-09T14:11:58.7094044Z 8.648 npm notice
+2026-12-09T14:11:58.7094289Z 8.648 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-09T14_11_49_044Z-debug-0.log
+2026-12-09T14:11:58.7094554Z ------
+2026-12-09T14:11:58.7138422Z Dockerfile:6
+2026-12-09T14:11:58.7138803Z --------------------
+2026-12-09T14:11:58.7139113Z    4 |     
+2026-12-09T14:11:58.7139649Z    5 |     COPY package*.json ./
+2026-12-09T14:11:58.7139983Z    6 | >>> RUN npm install
+2026-12-09T14:11:58.7140289Z    7 |     
+2026-12-09T14:11:58.7140572Z    8 |     COPY . .
+2026-12-09T14:11:58.7140855Z --------------------
+2026-12-09T14:11:58.7141371Z ERROR: failed to build: failed to solve: process "/bin/sh -c npm install" did not complete successfully: exit code: 1
+2026-12-09T14:11:58.7193805Z ##[group]Reference
+2026-12-09T14:11:58.7772387Z default/default/9l1a9axripaxv0ctpfecauio2
+2026-12-09T14:11:58.7772969Z ##[endgroup]
+2026-12-09T14:11:58.7773536Z ##[group]Check build summary support
+2026-12-09T14:11:58.7782614Z Build summary supported!
+2026-12-09T14:11:58.7782908Z ##[endgroup]
+2026-12-09T14:11:58.7797103Z ##[error]buildx failed with: failed to build: failed to solve: process "/bin/sh -c npm install" did not complete successfully: exit code: 1
